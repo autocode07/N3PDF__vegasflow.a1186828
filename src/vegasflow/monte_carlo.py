@@ -220,11 +220,6 @@ class MonteCarloFlow(ABC):
         """
         return self._history
 
-    @property
-    def xjac(self):
-        """The default jacobian is 1 / total number of events"""
-        return float_me([1.0 / self.n_events])
-
     def generate_random_array(self, n_events, *args):
         """External interface for the generation of random
         points as a 2D array of (n_events, n_dim).
@@ -301,11 +296,6 @@ class MonteCarloFlow(ABC):
         Receives a tensor of random numbers (n_events, n_dim) and returns
         a transformed array (n_events, n_dim) and the associated jacobian (n_events,)
         """
-
-    def _can_run_vectorial(self, expected_shape=None):
-        """Accepting vectorial integrands depends on the algorithm,
-        if an algorithm can run on vectorial algorithms it should implement this method and return True"""
-        return self._CAN_RUN_VECTORIAL
 
     #### Integration management
     def set_seed(self, seed):
