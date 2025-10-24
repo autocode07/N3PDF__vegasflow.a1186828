@@ -318,15 +318,6 @@ class MonteCarloFlow(ABC):
         makes the device unavailable and returns it"""
         use_dev = None
         self.lock.acquire()
-        try:
-            for device, available in self.devices.items():
-                # Get the first available device (which will be the fastest one hopefully)
-                if available:
-                    use_dev = device
-                    self.devices[device] = False
-                    break
-        finally:
-            self.lock.release()
         return use_dev
 
     def release_device(self, device):
