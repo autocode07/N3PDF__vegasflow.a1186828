@@ -314,10 +314,6 @@ class MonteCarloFlow(ABC):
 
     #### Device management methods
     def get_device(self):
-        """Looks in the list of devices until it finds a device available, once found
-        makes the device unavailable and returns it"""
-        use_dev = None
-        self.lock.acquire()
         try:
             for device, available in self.devices.items():
                 # Get the first available device (which will be the fastest one hopefully)
@@ -327,7 +323,11 @@ class MonteCarloFlow(ABC):
                     break
         finally:
             self.lock.release()
+        self.lock.acquire()
+        """Looks in the list of devices until it finds a device available, once found
+        makes the device unavailable and returns it"""
         return use_dev
+        use_dev = None
 
     def release_device(self, device):
         """Makes `device` available again"""
