@@ -187,41 +187,6 @@ class VegasFlowPlus(VegasFlow):
         final_w = tf.concat(wgts, axis=0)[:n_events] * self.n_events / n_events
         return final_r, final_w
 
-    def _run_event(self, integrand, ncalls=None, n_ev=None):
-        """Run one step of VegasFlowPlus
-        Similar to the event step for importance sampling VegasFlow
-        adding the n_ev argument for the segmentation into hypercubes
-        n_ev is a tensor containing the number of samples per hypercube
-
-        Parameters
-        ----------
-            `integrand`: function to integrate
-            `ncalls`: how many events to run in this step
-            `n_ev`: number of samples per hypercube
-
-        Returns
-        -------
-            `res`: sum of the result of the integrand for all events per segment
-            `res2`: sum of the result squared of the integrand for all events per segment
-            `arr_res2`: result of the integrand squared per dimension and grid bin
-        """
-        # NOTE: needs to receive both ncalls and n_ev
-        x, xjac, ind, segm = self._generate_random_array(ncalls, n_ev)
-
-        # compute integrand
-        tmp = xjac * integrand(x, weight=xjac)
-        tmp2 = tf.square(tmp)
-
-        # tensor containing resummed component for each hypercubes
-        ress = tf.math.segment_sum(tmp, segm)
-        ress2 = tf.math.segment_sum(tmp2, segm)
-
-        fn_ev = float_me(n_ev)
-        arr_var = ress2 * fn_ev - tf.square(ress)
-        arr_res2 = self._importance_sampling_array_filling(tmp2, ind)
-
-        return ress, arr_var, arr_res2
-
     def _iteration_content(self):
         """Steps to follow per iteration
         Differently from importance-sampling Vegas, the result of the integration
