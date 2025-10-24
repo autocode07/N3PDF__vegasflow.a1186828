@@ -213,7 +213,7 @@ def refine_grid_per_dimension(t_res_sq, subdivisions):
 
 
 ####### VegasFlow
-class VegasFlow(MonteCarloFlow):
+class VegasFlow():
     """
     Implementation of the important sampling algorithm from Vegas.
 
