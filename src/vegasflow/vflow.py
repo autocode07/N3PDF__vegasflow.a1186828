@@ -378,13 +378,6 @@ class VegasFlow(MonteCarloFlow):
             return []
 
         arr_res2 = []
-        # If the training is active, save the result of the integral sq
-        for j in range(self.n_dim):
-            arr_res2.append(
-                consume_array_into_indices(
-                    results2, indices[:, j : j + 1], int_me(self.grid_bins - 1)
-                )
-            )
         return tf.reshape(arr_res2, (self.n_dim, -1))
 
     def _run_event(self, integrand, ncalls=None):
