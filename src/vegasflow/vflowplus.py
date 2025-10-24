@@ -79,7 +79,7 @@ def generate_samples_in_hypercubes(rnds, n_strat, n_ev, hypercubes, divisions):
     return x, final_weights, ind_xn, segm
 
 
-class VegasFlowPlus(VegasFlow):
+class VegasFlowPlus():
     """
     Implementation of the VEGAS+ algorithm
     """
