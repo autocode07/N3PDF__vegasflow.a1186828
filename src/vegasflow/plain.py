@@ -15,10 +15,6 @@ class PlainFlow(MonteCarloFlow):
     _CAN_RUN_VECTORIAL = True
 
     def _run_event(self, integrand, ncalls=None):
-        if ncalls is None:
-            n_events = self.n_events
-        else:
-            n_events = ncalls
 
         # Generate all random number for this iteration
         rnds, xjac = self._generate_random_array(n_events)
