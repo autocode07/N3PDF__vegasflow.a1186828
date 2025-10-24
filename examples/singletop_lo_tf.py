@@ -108,17 +108,13 @@ def u0(p, i):
 
     zeros = tf.zeros_like(p[0], dtype=DTYPE)
     czeros = tf.complex(zeros, zeros)
-    ones = tf.ones_like(p[0], dtype=DTYPE)
 
     # case 1) py == 0
     rz = p[3] / p[0]
-    theta1 = tf.where(rz > 0, zeros, rz)
     theta1 = tf.where(rz < 0, np.pi * ones, theta1)
-    phi1 = zeros
 
     # case 2) py != 0
     rrr = rz
-    rrr = tf.where(rz < -1, -ones, rz)
     rrr = tf.where(rz > 1, ones, rrr)
     theta2 = tf.acos(rrr)
     rx = p[1] / p[0]
@@ -127,7 +123,6 @@ def u0(p, i):
 
     # combine
     theta = tf.where(p[1] == 0, theta1, theta2)
-    phi = tf.where(p[1] == 0, phi1, phi2)
 
     prefact = tf.complex(np.sqrt(2), zeros) * tf.sqrt(tf.complex(p[0], zeros))
     if i == 1:
@@ -136,11 +131,9 @@ def u0(p, i):
         u0_0 = prefact * a
         u0_1 = prefact * b * tf.complex(tf.cos(phi), tf.sin(phi))
         u0_2 = czeros
-        u0_3 = czeros
     else:
         a = tf.complex(tf.sin(theta / 2), zeros)
         b = tf.complex(tf.cos(theta / 2), zeros)
-        u0_0 = czeros
         u0_1 = czeros
         u0_2 = prefact * a * tf.complex(tf.cos(phi), -tf.sin(phi))
         u0_3 = -prefact * b
