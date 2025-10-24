@@ -244,13 +244,21 @@ class VegasFlow(MonteCarloFlow):
         self._main_dimension = main_dimension
 
     def _can_run_vectorial(self, expected_shape):
-        # only implemented for the main class at the moment, not for children
-        if self._main_dimension >= expected_shape[-1]:
-            raise ValueError(
-                f"""The main dimension index ({self._main_dimension}) is greater than the dimensionality of the output ({expected_shape[-1]}).
-            Remember that arrays in python are 0-indexed!"""
-            )
-        return self.__class__.__name__ == "VegasFlow"
+        """TODO: Implement this function"""
+        if expected_shape is None or len(expected_shape) == 0:
+            # Scalar output
+            self._vectorial = False
+            return True
+        elif len(expected_shape) == 1 and expected_shape[0] > 1:
+            # Vector output
+            self._vectorial = True
+            # Validate main dimension is within bounds
+            if self._main_dimension >= expected_shape[0]:
+                return False
+            return True
+        else:
+            # Multi-dimensional output not supported
+            return False
 
     def make_differentiable(self):
         """Freeze the grid if the function is to be called within a graph"""
