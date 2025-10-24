@@ -635,9 +635,8 @@ if you believe this to be a bug please open an issue in https://github.com/N3PDF
     def _recompile(self):
         """Forces recompilation with the same arguments that have
         previously been used for compilation"""
-        if self._compilation_arguments is None:
-            raise RuntimeError("recompile was called without ever having called compile")
-        self.compile(self._compilation_arguments[0], **self._compilation_arguments[1])
+        if self._compilation_arguments is not None:
+            self.compile(self._compilation_arguments[0], **self._compilation_arguments[1])
 
     def run_integration(self, n_iter, log_time=True, histograms=None):
         """Runs the integrator for the chosen number of iterations.
